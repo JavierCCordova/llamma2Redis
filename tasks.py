@@ -8,3 +8,8 @@ def procesarRobot(data: dict) -> dict:
         "status": "ok",
         "recibido": data
     }
+
+@celery_app.task(name="tasks.test_task")
+def test_task(x, y):
+    print("Worker ejecutando tarea")
+    return x + y
